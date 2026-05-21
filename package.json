@@ -26,10 +26,11 @@
   "scripts": {
     "start": "react-scripts start",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "npm run build && wrangler deploy",
     "build": "REACT_APP_DEPLOYMENT_TIME=$(date +%Y-%m-%dT%H:%M:%S%z) react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "preview": "npm run build && wrangler dev"
   },
   "eslintConfig": {
     "extends": [
@@ -52,6 +53,7 @@
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "gh-pages": "^6.1.1",
-    "html-loader": "^5.0.0"
+    "html-loader": "^5.0.0",
+    "wrangler": "^4.93.0"
   }
 }
